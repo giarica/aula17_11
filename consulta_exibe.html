@@ -1,0 +1,22 @@
+<?php
+$conn = new mysqli('localhost', 'root', '', 'estoque');
+if ($conn->connect_error) {
+    die("Conexão falhou: " . $conn->connect_error);
+}
+
+$result = $conn->query("SELECT * FROM produtos");
+
+echo "<table>";
+echo "<tr><th>Nome</th><th>Quantidade</th><th>Validade</th></tr>";
+while ($produto = $result->fetch_assoc()) {
+    $cor_fundo = $produto['quantidade'] < $produto['estoque_minimo'] ? "style='background-color:red'" : "";
+    echo "<tr $cor_fundo>
+            <td>{$produto['nome']}</td>
+            <td>{$produto['quantidade']}</td>
+            <td>{$produto['validade']}</td>
+          </tr>";
+}
+echo "</table>";
+
+$conn->close();
+?>
